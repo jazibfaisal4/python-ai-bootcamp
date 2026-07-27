@@ -1,0 +1,1 @@
+{"model_name": "RandomForestPipeline", "versions": ["1.0.0", "1.1.0", "2.0.0"], "date_saved": {"1.0.0": "model_v1.0.0.joblib", "1.1.0": "model_v1.1.0.joblib", "2.0.0": "model_v2.0.0.joblib"}}
