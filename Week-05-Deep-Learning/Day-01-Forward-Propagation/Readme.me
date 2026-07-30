@@ -1,138 +1,87 @@
-## Week 4, Day 4: Fundamentals of Deep Learning
-
----
-
-### Assignment: Forward Propagation Manual Calculation
-
+Week 4, Day 4: Fundamentals of Deep Learning
+Assignment: Forward Propagation Manual Calculation
 This assignment involves manually computing forward propagation for a 2-layer fully connected neural network. All calculations are performed step-by-step using the sigmoid activation function and binary cross-entropy loss.
 
----
+Network Architecture
+Input Layer      Hidden Layer      Output Layer
+    (2)      ->      (2)       ->      (1)
+                      |                 |
+                   Sigmoid           Sigmoid
+Detailed Structure
+Input layer: 2 neurons (features: x1, x2)
 
-### Network Architecture
-Input Layer Hidden Layer Output Layer
-(2) -> (2) -> (1)
-| |
-Sigmoid Sigmoid
+Hidden layer: 2 neurons with sigmoid activation
 
-text
+Output layer: 1 neuron with sigmoid activation (binary classification)
 
-**Detailed Structure:**
-- Input layer: 2 neurons (features: x1, x2)
-- Hidden layer: 2 neurons with sigmoid activation
-- Output layer: 1 neuron with sigmoid activation (binary classification)
-
----
-
-### Given Parameters
-
-**Input Vector:**
+Given Parameters
+Input Vector
 x = [0.5, 0.1]^T
-
-text
-
-**True Label:**
+True Label
 y = 1
+Weight Matrices and Biases
+W1 = [0.1  0.2]      b1 = [0.0]
+     [0.3  0.4]           [0.0]
 
-text
-
-**Weight Matrices and Biases:**
-W1 = [0.1 0.2] b1 = [0.0]
-[0.3 0.4] [0.0]
-
-W2 = [0.5 0.6] b2 = [0.0]
-
-text
-
-**Activation Function:**
-Sigmoid: sigma(z) = 1 / (1 + e^(-z))
-Derivative: sigma'(z) = sigma(z) * (1 - sigma(z))
-
-text
-
-**Loss Function:**
+W2 = [0.5  0.6]      b2 = [0.0]
+Activation Function
+Sigmoid:     sigma(z) = 1 / (1 + e^(-z))
+Derivative:  sigma'(z) = sigma(z) * (1 - sigma(z))
+Loss Function
 Binary Cross-Entropy: L(y_hat, y) = -y * log(y_hat) - (1-y) * log(1-y_hat)
-
-text
-
----
-
-### Forward Propagation Results
-
-| Step | Operation | Result |
-|------|-----------|--------|
-| 1 | z1 = W1 * x + b1 | [0.07, 0.19]^T |
-| 2 | a1 = sigma(z1) | [0.5175, 0.5474]^T |
-| 3 | z2 = W2 * a1 + b2 | [0.5872] |
-| 4 | y_hat = sigma(z2) | [0.6427] |
-| 5 | L = -y*log(y_hat) - (1-y)*log(1-y_hat) | [0.4420] |
-
----
-
-### Detailed Calculations
-
-#### Step 1: Hidden Layer Linear Combination
+Forward Propagation Results
+Step	Operation	Result
+1	z1 = W1 * x + b1	[0.07, 0.19]^T
+2	a1 = sigma(z1)	[0.5175, 0.5474]^T
+3	z2 = W2 * a1 + b2	[0.5872]
+4	y_hat = sigma(z2)	[0.6427]
+5	L = -ylog(y_hat) - (1-y)log(1-y_hat)	[0.4420]
+Detailed Calculations
+Step 1: Hidden Layer Linear Combination
 z1 = W1 * x + b1
 
 z1_1 = (0.1 * 0.5) + (0.2 * 0.1) + 0.0 = 0.07
 z1_2 = (0.3 * 0.5) + (0.4 * 0.1) + 0.0 = 0.19
 
 z1 = [0.07, 0.19]^T
-
-text
-
-#### Step 2: Hidden Layer Activation
+Step 2: Hidden Layer Activation
 a1 = sigma(z1)
 
 a1_1 = sigma(0.07) = 1 / (1 + e^(-0.07)) = 0.5175
 a1_2 = sigma(0.19) = 1 / (1 + e^(-0.19)) = 0.5474
 
 a1 = [0.5175, 0.5474]^T
-
-text
-
-#### Step 3: Output Layer Linear Combination
+Step 3: Output Layer Linear Combination
 z2 = W2 * a1 + b2
 
 z2 = (0.5 * 0.5175) + (0.6 * 0.5474) + 0.0 = 0.5872
 
 z2 = [0.5872]
-
-text
-
-#### Step 4: Output Prediction
+Step 4: Output Prediction
 y_hat = sigma(z2)
 
 y_hat = sigma(0.5872) = 1 / (1 + e^(-0.5872)) = 0.6427
 
 y_hat = [0.6427]
-
+Step 5: Loss Calculation
 text
-
-#### Step 5: Loss Calculation
 L = -y * log(y_hat) - (1-y) * log(1-y_hat)
 
 Since y = 1:
 L = -1 * log(0.6427) - 0
 L = -(-0.4420)
 L = 0.4420
+Interpretation of Results
+Prediction
+The network predicts class 1 with 64.27% confidence.
 
-text
+Loss
+The loss value of 0.4420 indicates moderate error between prediction and true label.
 
----
+Observation
+Since the true label is 1 and the network predicted 0.6427, the model has some error that can be reduced through training.
 
-### Interpretation of Results
-
-**Prediction**: The network predicts class 1 with 64.27% confidence.
-
-**Loss**: The loss value of 0.4420 indicates moderate error between prediction and true label.
-
-**Observation**: Since the true label is 1 and the network predicted 0.6427, the model has some error that can be reduced through training.
-
----
-
-### Python Verification Code
-
-```python
+Python Verification Code
 import numpy as np
 
 # Input data
@@ -164,16 +113,13 @@ print(f"a1 = {a1.flatten()}")
 print(f"z2 = {z2[0][0]:.4f}")
 print(f"y_hat = {y_hat[0][0]:.4f}")
 print(f"Loss = {loss[0][0]:.4f}")
-Expected Output:
-
-text
+Expected Output
 Forward Propagation Results:
 z1 = [0.07 0.19]
 a1 = [0.51748561 0.54735757]
 z2 = 0.5872
 y_hat = 0.6427
 Loss = 0.4420
-
 Topics Covered
 This assignment demonstrates understanding of:
 
@@ -201,7 +147,6 @@ Apply sigmoid activation function correctly
 Calculate binary cross-entropy loss
 
 Identify the role of weights and biases in neural computation
-
 
 Author
 Name: Jazib Faisal
